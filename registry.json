@@ -464,6 +464,10 @@
           "type": "registry:component"
         },
         {
+          "path": "src/components/atomic-crm/misc/googleCalendar.ts",
+          "type": "registry:component"
+        },
+        {
           "path": "src/components/atomic-crm/misc/fetchWithTimeout.ts",
           "type": "registry:component"
         },
@@ -497,6 +501,10 @@
         },
         {
           "path": "src/components/atomic-crm/misc/ImageEditorField.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/atomic-crm/misc/GoogleCalendarButton.tsx",
           "type": "registry:component"
         },
         {
