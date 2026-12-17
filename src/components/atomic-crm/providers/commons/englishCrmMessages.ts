@@ -375,6 +375,7 @@ export const englishCrmMessages = {
   },
   crm: {
     action: {
+      add_to_google_calendar: "Add to Google Calendar",
       reset_password: "Reset Password",
     },
     auth: {

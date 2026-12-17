@@ -47,6 +47,27 @@ const getHistory = async (dataProvider: DataProvider) =>
   ).data;
 
 describe("FollowUpShow", () => {
+  it("offers to add the next action to Google Calendar", async () => {
+    const { screen } = await renderFollowUp("/seguimiento/1", {
+      company_id: 1,
+      next_action: "Call back",
+      next_action_date: "2026-12-31",
+    });
+
+    const link = screen.getByLabelText("Add to Google Calendar");
+    await expect.element(link).toBeVisible();
+    // The company name arrives after the deal, so wait for the final link
+    const textOf = () =>
+      new URL(link.element().getAttribute("href") ?? "").searchParams;
+    await expect
+      .poll(() => textOf().get("text"))
+      .toBe("Call back · Acme Conveyors");
+    expect(link.element().getAttribute("href")).toMatch(
+      /^https:\/\/calendar\.google\.com\//,
+    );
+    expect(textOf().get("dates")).toBe("20261231/20270101");
+  });
+
   it("guides a deal from price to authorization to sent", async () => {
     const { screen, dataProvider } = await renderFollowUp("/seguimiento/1", {
       stage: "to-quote",

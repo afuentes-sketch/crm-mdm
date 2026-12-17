@@ -40,6 +40,7 @@ import {
   RegisterContactDialog,
   WonDialog,
 } from "./FollowUpDialogs";
+import { GoogleCalendarButton } from "../misc/GoogleCalendarButton";
 import { FollowUpHelpButton } from "./FollowUpHelpButton";
 import { GROUP_STYLES, StageBadge, useFormatDate } from "./FollowUpParts";
 import { authorizePatch, markSentPatch, resumePatch } from "./followUpActions";
@@ -213,10 +214,19 @@ const FollowUpShowContent = ({ deal }: { deal: Deal }) => {
           </InfoItem>
           <InfoItem label={translate("crm.followup.fields.next_action")}>
             {deal.next_action_date ? (
-              <strong>
-                {formatDate(deal.next_action_date)}
-                {deal.next_action ? ` · ${deal.next_action}` : null}
-              </strong>
+              <span className="flex flex-col items-start gap-2">
+                <strong>
+                  {formatDate(deal.next_action_date)}
+                  {deal.next_action ? ` · ${deal.next_action}` : null}
+                </strong>
+                {closed ? null : (
+                  <GoogleCalendarButton
+                    title={`${deal.next_action || translate("crm.followup.fields.next_action")} · ${company?.name ?? deal.name}`}
+                    date={deal.next_action_date.slice(0, 10)}
+                    details={deal.name}
+                  />
+                )}
+              </span>
             ) : (
               "—"
             )}

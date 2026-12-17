@@ -379,6 +379,7 @@ export const spanishCrmMessages = {
   },
   crm: {
     action: {
+      add_to_google_calendar: "Agregar a Google Calendar",
       reset_password: "Restablecer contraseña",
     },
     auth: {

@@ -20,6 +20,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
+import { GoogleCalendarButton } from "../misc/GoogleCalendarButton";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Contact, Sale, Task as TData } from "../types";
 import { TaskEdit } from "./TaskEdit";
@@ -173,6 +174,13 @@ export const Task = ({
           </div>
         </div>
 
+        {task.done_date ? null : (
+          <GoogleCalendarButton
+            iconOnly
+            title={task.text}
+            date={task.due_date}
+          />
+        )}
         <DropdownMenu>
           <DropdownMenuTrigger
             render={
