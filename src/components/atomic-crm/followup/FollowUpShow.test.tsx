@@ -46,7 +46,42 @@ const getHistory = async (dataProvider: DataProvider) =>
     })
   ).data;
 
+// Stands in for the browser tab where Google Calendar opens
+let calendarTab: {
+  opener: unknown;
+  location: { href: string };
+  close: () => void;
+};
+
 describe("FollowUpShow", () => {
+  beforeEach(() => {
+    calendarTab = { opener: null, location: { href: "" }, close: vi.fn() };
+    vi.spyOn(window, "open").mockReturnValue(calendarTab as unknown as Window);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("opens Google Calendar with the next attempt once a contact is saved", async () => {
+    const { screen, dataProvider } = await renderFollowUp("/seguimiento/1", {
+      company_id: 1,
+    });
+
+    await screen.getByRole("button", { name: "Register contact" }).click();
+    await screen.getByRole("radio", { name: "Call" }).click();
+    await screen.getByRole("radio", { name: "No answer" }).click();
+    await screen.getByRole("button", { name: "Save" }).click();
+
+    await expect.poll(() => calendarTab.location.href).not.toBe("");
+    const params = new URL(calendarTab.location.href).searchParams;
+    const nextDate = (await getDeal(dataProvider)).next_action_date ?? "";
+    expect(params.get("text")).toBe(
+      "Try again (no answer last time) · Acme Conveyors",
+    );
+    expect(params.get("dates")?.slice(0, 8)).toBe(nextDate.replaceAll("-", ""));
+  });
+
   it("offers to add the next action to Google Calendar", async () => {
     const { screen } = await renderFollowUp("/seguimiento/1", {
       company_id: 1,

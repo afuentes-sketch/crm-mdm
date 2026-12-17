@@ -13,6 +13,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
+import {
+  type CalendarEventInput,
+  getGoogleCalendarUrl,
+} from "../misc/googleCalendar";
+
 interface FollowUpDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -22,6 +27,8 @@ interface FollowUpDialogProps {
   onSave: () => Promise<boolean>;
   canSave?: boolean;
   saveLabel?: string;
+  /** Opened in Google Calendar once saved, so the date lands in the agenda */
+  calendarEvent?: CalendarEventInput | null;
   children: ReactNode;
 }
 
@@ -34,6 +41,7 @@ export const FollowUpDialog = ({
   onSave,
   canSave = true,
   saveLabel,
+  calendarEvent,
   children,
 }: FollowUpDialogProps) => {
   const translate = useTranslate();
@@ -42,9 +50,23 @@ export const FollowUpDialog = ({
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!canSave || saving) return;
+    const calendarUrl = calendarEvent
+      ? getGoogleCalendarUrl(calendarEvent)
+      : null;
+    // Opened during the tap itself, otherwise phones block the new tab. If
+    // it is blocked anyway, the button on the deal page is still there.
+    const calendarTab = calendarUrl ? window.open("", "_blank") : null;
     setSaving(true);
     const saved = await onSave();
     setSaving(false);
+    if (calendarTab) {
+      if (saved && calendarUrl) {
+        calendarTab.opener = null;
+        calendarTab.location.href = calendarUrl;
+      } else {
+        calendarTab.close();
+      }
+    }
     if (saved) onOpenChange(false);
   };
 

@@ -1,5 +1,6 @@
 import {
   useGetIdentity,
+  useGetOne,
   useLocaleState,
   useNotify,
   useTranslate,
@@ -21,7 +22,7 @@ import {
 } from "../deals/dealCurrency";
 import { formatISODateString } from "../deals/dealUtils";
 import { useConfigurationContext } from "../root/ConfigurationContext";
-import type { Deal, DealActivityChannel } from "../types";
+import type { Company, Deal, DealActivityChannel } from "../types";
 import {
   ChoiceButtons,
   FollowUpDialog,
@@ -37,6 +38,7 @@ import {
 import {
   addDays,
   isGuardedStage,
+  RETRY_DELAY_DAYS,
   STAGE_FOLLOW_UP,
   STAGE_SENT,
   STAGE_TO_AUTHORIZE,
@@ -52,6 +54,23 @@ export interface DealDialogProps {
 
 const CHANNELS: DealActivityChannel[] = ["call", "whatsapp", "email", "visit"];
 
+/** Calendar event for a deal's next contact: "Call back · Acme" */
+const useDealCalendarEvent = (deal: Deal) => {
+  const { data: company } = useGetOne<Company>(
+    "companies",
+    { id: deal.company_id },
+    { enabled: !!deal.company_id },
+  );
+  return (action: string, date: string) =>
+    action && date
+      ? {
+          title: `${action} · ${company?.name ?? deal.name}`,
+          date,
+          details: deal.name,
+        }
+      : null;
+};
+
 export const RegisterContactDialog = ({
   deal,
   open,
@@ -63,6 +82,7 @@ export const RegisterContactDialog = ({
   const { identity } = useGetIdentity();
   const { refresh, dataProvider } = useDealUpdater();
   const today = useToday();
+  const calendarEventFor = useDealCalendarEvent(deal);
   const [channel, setChannel] = useState<DealActivityChannel>();
   const [answered, setAnswered] = useState<"yes" | "no">();
   const [notes, setNotes] = useState("");
@@ -132,6 +152,15 @@ export const RegisterContactDialog = ({
       description={deal.name}
       onSave={onSave}
       canSave={!!channel && !!answered && (answered === "no" || !!nextAction)}
+      calendarEvent={
+        answered === "no"
+          ? // Mirrors the retry that recordContactAttempt plans
+            calendarEventFor(
+              translate("crm.followup.defaults.retry"),
+              addDays(today, RETRY_DELAY_DAYS),
+            )
+          : calendarEventFor(nextAction.trim(), nextActionDate)
+      }
     >
       <ChoiceButtons
         label={translate("crm.followup.fields.channel")}
@@ -231,6 +260,7 @@ export const NextActionDialog = ({
   const translate = useTranslate();
   const { save } = useDealUpdater();
   const today = useToday();
+  const calendarEventFor = useDealCalendarEvent(deal);
   const [nextAction, setNextAction] = useState("");
   const [nextActionDate, setNextActionDate] = useState(today);
 
@@ -247,6 +277,7 @@ export const NextActionDialog = ({
       title={translate("crm.followup.dialogs.next_action_title")}
       description={deal.name}
       canSave={!!nextAction.trim() && !!nextActionDate}
+      calendarEvent={calendarEventFor(nextAction.trim(), nextActionDate)}
       onSave={() =>
         save(
           deal,
