@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 
 import { CompanyAvatar } from "../companies/CompanyAvatar";
 
-import type { Deal } from "../types";
+import type { Company, Contact, Deal } from "../types";
 import { formatDealAmount, getDealCurrency } from "./dealCurrency";
 
 export const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
@@ -55,8 +55,30 @@ export const DealCardContent = ({
         >
           <CardContent className="px-2.5 flex flex-row items-start gap-2">
             <div className="min-w-0 flex-1">
+              {/* Company first, then who we deal with there */}
               <p className="text-[13px] font-semibold leading-tight break-words">
-                {deal.name}
+                <ReferenceField<Deal, Company>
+                  source="company_id"
+                  reference="companies"
+                  link={false}
+                  empty={<>{deal.name}</>}
+                  render={({ referenceRecord }) =>
+                    referenceRecord?.name ?? deal.name
+                  }
+                />
+              </p>
+              <p className="text-[11px] leading-tight text-muted-foreground mt-0.5 truncate">
+                <ReferenceField<Deal, Contact>
+                  source="contact_ids.0"
+                  reference="contacts"
+                  link={false}
+                  empty={<>{deal.name}</>}
+                  render={({ referenceRecord }) =>
+                    referenceRecord
+                      ? `${referenceRecord.first_name ?? ""} ${referenceRecord.last_name ?? ""}`.trim()
+                      : null
+                  }
+                />
               </p>
               <p className="text-[11px] leading-tight text-muted-foreground mt-0.5">
                 {formatDealAmount(deal.amount, getDealCurrency(deal), locale, {
