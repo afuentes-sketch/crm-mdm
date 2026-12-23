@@ -1,10 +1,10 @@
 import { createContext, useContext } from "react";
 
 export const DEALS_PATH = "/deals";
-export const ASSIGNED_DEALS_PATH = "/asignados";
+export const SALESPERSON_DEALS_PATH = "/por-vendedor";
 
 /**
- * Where the deal board lives, so a card opened from "Assigned to me" opens,
+ * Where the deal board lives, so a card opened from the board by salesperson opens,
  * edits and closes there instead of jumping to the full board.
  */
 const DealBasePathContext = createContext(DEALS_PATH);

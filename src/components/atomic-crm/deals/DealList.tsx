@@ -4,6 +4,7 @@ import {
   useListContext,
   useTranslate,
 } from "ra-core";
+import type { ReactNode } from "react";
 import { matchPath, useLocation } from "react-router";
 import { AutocompleteInput } from "@/components/admin/autocomplete-input";
 import { CreateButton } from "@/components/admin/create-button";
@@ -69,7 +70,8 @@ const DealList = () => {
   );
 };
 
-export const DealLayout = () => {
+/** The board with its dialogs; `board` replaces the single status board. */
+export const DealLayout = ({ board }: { board?: ReactNode }) => {
   const location = useLocation();
   const basePath = useDealBasePath();
   const matchCreate = matchPath(`${basePath}/create`, location.pathname);
@@ -92,7 +94,7 @@ export const DealLayout = () => {
 
   return (
     <div className="w-full">
-      <DealListContent />
+      {board ?? <DealListContent />}
       {/* Archived deals belong to everyone: only on the full board */}
       {basePath === DEALS_PATH ? <DealArchivedList /> : null}
       <DealCreate open={!!matchCreate} />

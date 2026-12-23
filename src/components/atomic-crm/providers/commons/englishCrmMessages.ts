@@ -729,8 +729,13 @@ export const englishCrmMessages = {
       },
     },
     language: "Language",
+    sales_board: {
+      count: "%{smart_count} deal |||| %{smart_count} deals",
+      none_found: "No deals found",
+      unassigned: "Unassigned",
+    },
     navigation: {
-      assigned_to_me: "Assigned to me",
+      by_salesperson: "By salesperson",
       label: "CRM navigation",
       deals_short: "Sales",
       settings_short: "Settings",

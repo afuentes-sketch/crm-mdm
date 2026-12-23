@@ -737,8 +737,13 @@ export const spanishCrmMessages = {
       },
     },
     language: "Idioma",
+    sales_board: {
+      count: "%{smart_count} oportunidad |||| %{smart_count} oportunidades",
+      none_found: "No se encontraron oportunidades",
+      unassigned: "Sin asignar",
+    },
     navigation: {
-      assigned_to_me: "Asignados a mí",
+      by_salesperson: "Por vendedor",
       label: "Navegación del CRM",
       deals_short: "Ventas",
       settings_short: "Ajustes",

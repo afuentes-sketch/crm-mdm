@@ -11,7 +11,7 @@ import { ImportPage } from "../misc/ImportPage";
 import { ChangelogPage } from "../misc/ChangelogPage";
 import { GlobalSearchButton } from "../search/GlobalSearchButton";
 import { FollowUpBell } from "../followup/FollowUpBell";
-import { ASSIGNED_DEALS_PATH } from "../deals/dealBasePath";
+import { SALESPERSON_DEALS_PATH } from "../deals/dealBasePath";
 import { FOLLOW_UP_PATH } from "../followup/followUpRules";
 
 const Header = () => {
@@ -28,8 +28,8 @@ const Header = () => {
     currentPath = "/companies";
   } else if (matchPath("/deals/*", location.pathname)) {
     currentPath = "/deals";
-  } else if (matchPath(`${ASSIGNED_DEALS_PATH}/*`, location.pathname)) {
-    currentPath = ASSIGNED_DEALS_PATH;
+  } else if (matchPath(`${SALESPERSON_DEALS_PATH}/*`, location.pathname)) {
+    currentPath = SALESPERSON_DEALS_PATH;
   } else if (matchPath(`${FOLLOW_UP_PATH}/*`, location.pathname)) {
     currentPath = FOLLOW_UP_PATH;
   } else {
@@ -73,9 +73,9 @@ const Header = () => {
                     isActive={currentPath === "/deals"}
                   />
                   <NavigationTab
-                    label={translate("crm.navigation.assigned_to_me")}
-                    to={ASSIGNED_DEALS_PATH}
-                    isActive={currentPath === ASSIGNED_DEALS_PATH}
+                    label={translate("crm.navigation.by_salesperson")}
+                    to={SALESPERSON_DEALS_PATH}
+                    isActive={currentPath === SALESPERSON_DEALS_PATH}
                   />
                   <NavigationTab
                     label={translate("resources.contacts.name", {

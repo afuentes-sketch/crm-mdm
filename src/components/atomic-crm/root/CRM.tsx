@@ -38,8 +38,8 @@ import { FollowUpPage } from "../followup/FollowUpPage";
 import { FollowUpShow } from "../followup/FollowUpShow";
 import { FOLLOW_UP_PATH } from "../followup/followUpRules";
 import { MOBILE_DEALS_PATH, MobileDealList } from "../deals/MobileDealList";
-import { AssignedDealList } from "../deals/AssignedDealList";
-import { ASSIGNED_DEALS_PATH } from "../deals/dealBasePath";
+import { SalespersonDealList } from "../deals/SalespersonDealList";
+import { SALESPERSON_DEALS_PATH } from "../deals/dealBasePath";
 import {
   CONFIGURATION_STORE_KEY,
   type ConfigurationContextValue,
@@ -270,8 +270,8 @@ const DesktopAdmin = (
         <Route path={FOLLOW_UP_PATH} element={<FollowUpPage />} />
         <Route path={`${FOLLOW_UP_PATH}/:id`} element={<FollowUpShow />} />
         <Route
-          path={`${ASSIGNED_DEALS_PATH}/*`}
-          element={<AssignedDealList />}
+          path={`${SALESPERSON_DEALS_PATH}/*`}
+          element={<SalespersonDealList />}
         />
       </CustomRoutes>
       <Resource name="deals" {...deals} />
