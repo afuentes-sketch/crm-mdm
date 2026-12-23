@@ -13,22 +13,24 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 import { FormToolbar } from "../layout/FormToolbar";
 import type { Deal } from "../types";
+import { useDealBasePath } from "./dealBasePath";
 import { DealInputs } from "./DealInputs";
 
 export const DealCreate = ({ open }: { open: boolean }) => {
   const redirect = useRedirect();
+  const basePath = useDealBasePath();
   const dataProvider = useDataProvider();
   const { data: allDeals } = useListContext<Deal>();
 
   const handleClose = () => {
-    redirect("/deals");
+    redirect(basePath);
   };
 
   const queryClient = useQueryClient();
 
   const onSuccess = async (deal: Deal) => {
     if (!allDeals) {
-      redirect("/deals");
+      redirect(basePath);
       return;
     }
     // increase the index of all deals in the same stage as the new deal
@@ -67,7 +69,7 @@ export const DealCreate = ({ open }: { open: boolean }) => {
       },
       { updatedAt: now },
     );
-    redirect("/deals");
+    redirect(basePath);
   };
 
   const { identity } = useGetIdentity();

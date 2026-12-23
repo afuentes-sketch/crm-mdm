@@ -17,6 +17,8 @@ export type EditButtonProps = {
   record?: RaRecord;
   resource?: string;
   label?: string;
+  /** Overrides the default edit path of the record */
+  to?: string;
 };
 
 /**
@@ -52,11 +54,13 @@ export const EditButton = (props: EditButtonProps) => {
     typeof recordRepresentationValue === "string"
       ? recordRepresentationValue
       : recordRepresentationValue?.toString();
-  const link = createPath({
-    resource,
-    type: "edit",
-    id: record?.id,
-  });
+  const link =
+    props.to ??
+    createPath({
+      resource,
+      type: "edit",
+      id: record?.id,
+    });
   const label = useResourceTranslation({
     resourceI18nKey: resource ? `resources.${resource}.action.edit` : undefined,
     baseI18nKey: "ra.action.edit",

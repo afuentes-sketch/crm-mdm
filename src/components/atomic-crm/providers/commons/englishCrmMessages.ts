@@ -730,6 +730,7 @@ export const englishCrmMessages = {
     },
     language: "Language",
     navigation: {
+      assigned_to_me: "Assigned to me",
       label: "CRM navigation",
       deals_short: "Sales",
       settings_short: "Settings",

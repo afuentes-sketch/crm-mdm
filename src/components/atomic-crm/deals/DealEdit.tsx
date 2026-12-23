@@ -17,14 +17,16 @@ import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { FormToolbar } from "../layout/FormToolbar";
 import { CompanyAvatar } from "../companies/CompanyAvatar";
 import type { Deal } from "../types";
+import { useDealBasePath } from "./dealBasePath";
 import { DealInputs } from "./DealInputs";
 
 export const DealEdit = ({ open, id }: { open: boolean; id?: string }) => {
   const redirect = useRedirect();
   const notify = useNotify();
+  const basePath = useDealBasePath();
 
   const handleClose = () => {
-    redirect("/deals", undefined, undefined, undefined, {
+    redirect(basePath, undefined, undefined, undefined, {
       _scrollToTop: false,
     });
   };
@@ -39,9 +41,15 @@ export const DealEdit = ({ open, id }: { open: boolean; id?: string }) => {
             mutationOptions={{
               onSuccess: () => {
                 notify("resources.deals.updated", {});
-                redirect(`/deals/${id}/show`, undefined, undefined, undefined, {
-                  _scrollToTop: false,
-                });
+                redirect(
+                  `${basePath}/${id}/show`,
+                  undefined,
+                  undefined,
+                  undefined,
+                  {
+                    _scrollToTop: false,
+                  },
+                );
               },
             }}
           >
@@ -59,6 +67,7 @@ export const DealEdit = ({ open, id }: { open: boolean; id?: string }) => {
 
 function EditHeader() {
   const translate = useTranslate();
+  const basePath = useDealBasePath();
   const { defaultTitle } = useEditContext<Deal>();
   const deal = useRecordContext<Deal>();
   if (!deal) {
@@ -77,7 +86,7 @@ function EditHeader() {
         <div className="flex gap-2 pr-12">
           <DeleteButton />
           <Link
-            to={`/deals/${deal.id}/show`}
+            to={`${basePath}/${deal.id}/show`}
             className={cn(buttonVariants({ variant: "outline" }), "h-9")}
           >
             {translate("resources.deals.action.back_to_deal")}

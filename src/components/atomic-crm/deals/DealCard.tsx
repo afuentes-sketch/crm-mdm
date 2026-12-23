@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { CompanyAvatar } from "../companies/CompanyAvatar";
 
 import type { Company, Contact, Deal } from "../types";
+import { useDealBasePath } from "./dealBasePath";
 import { formatDealAmount, getDealCurrency } from "./dealCurrency";
 
 export const DealCard = ({ deal, index }: { deal: Deal; index: number }) => {
@@ -31,8 +32,9 @@ export const DealCardContent = ({
 }) => {
   const [locale = "en"] = useLocaleState();
   const redirect = useRedirect();
+  const basePath = useDealBasePath();
   const handleClick = () => {
-    redirect(`/deals/${deal.id}/show`, undefined, undefined, undefined, {
+    redirect(`${basePath}/${deal.id}/show`, undefined, undefined, undefined, {
       _scrollToTop: false,
     });
   };

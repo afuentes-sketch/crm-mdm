@@ -31,6 +31,7 @@ import { NotesIterator } from "../notes/NotesIterator";
 import { useConfigurationContext } from "../root/ConfigurationContext";
 import type { Deal } from "../types";
 import { ContactList } from "./ContactList";
+import { useDealBasePath } from "./dealBasePath";
 import { formatDealAmount, getDealCurrency } from "./dealCurrency";
 import {
   findDealLabel,
@@ -40,8 +41,9 @@ import {
 
 export const DealShow = ({ open, id }: { open: boolean; id?: string }) => {
   const redirect = useRedirect();
+  const basePath = useDealBasePath();
   const handleClose = () => {
-    redirect("list", "deals");
+    redirect(basePath);
   };
 
   return (
@@ -97,7 +99,7 @@ const DealShowContent = () => {
                     {translate("crm.followup.actions.open")}
                   </Button>
                   <ArchiveButton record={record} />
-                  <EditButton />
+                  <DealEditButton id={record.id} />
                 </>
               )}
             </div>
@@ -216,6 +218,7 @@ const ArchiveButton = ({ record }: { record: Deal }) => {
   const translate = useTranslate();
   const [update] = useUpdate();
   const redirect = useRedirect();
+  const basePath = useDealBasePath();
   const notify = useNotify();
   const refresh = useRefresh();
   const handleClick = () => {
@@ -228,7 +231,7 @@ const ArchiveButton = ({ record }: { record: Deal }) => {
       },
       {
         onSuccess: () => {
-          redirect("list", "deals");
+          redirect(basePath);
           notify("resources.deals.archived.success", {
             type: "info",
             undoable: false,
@@ -261,13 +264,14 @@ const UnarchiveButton = ({ record }: { record: Deal }) => {
   const translate = useTranslate();
   const dataProvider = useDataProvider();
   const redirect = useRedirect();
+  const basePath = useDealBasePath();
   const notify = useNotify();
   const refresh = useRefresh();
 
   const { mutate } = useMutation({
     mutationFn: () => dataProvider.unarchiveDeal(record),
     onSuccess: () => {
-      redirect("list", "deals");
+      redirect(basePath);
       notify("resources.deals.unarchived.success", {
         type: "info",
         undoable: false,
@@ -296,4 +300,10 @@ const UnarchiveButton = ({ record }: { record: Deal }) => {
       {translate("resources.deals.unarchived.action")}
     </Button>
   );
+};
+
+/** Edit button that stays on the board the deal was opened from */
+const DealEditButton = ({ id }: { id: Deal["id"] }) => {
+  const basePath = useDealBasePath();
+  return <EditButton to={`${basePath}/${id}`} />;
 };

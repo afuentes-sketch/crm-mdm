@@ -17,6 +17,7 @@ import { DataImportButton } from "../dataImport/DataImportButton";
 import { TopToolbar } from "../layout/TopToolbar";
 import { AccountManagerInput } from "../sales/AccountManagerInput";
 import { DealArchivedList } from "./DealArchivedList";
+import { DEALS_PATH, useDealBasePath } from "./dealBasePath";
 import { DealCreate } from "./DealCreate";
 import { DealEdit } from "./DealEdit";
 import { DealEmpty } from "./DealEmpty";
@@ -68,11 +69,12 @@ const DealList = () => {
   );
 };
 
-const DealLayout = () => {
+export const DealLayout = () => {
   const location = useLocation();
-  const matchCreate = matchPath("/deals/create", location.pathname);
-  const matchShow = matchPath("/deals/:id/show", location.pathname);
-  const matchEdit = matchPath("/deals/:id", location.pathname);
+  const basePath = useDealBasePath();
+  const matchCreate = matchPath(`${basePath}/create`, location.pathname);
+  const matchShow = matchPath(`${basePath}/:id/show`, location.pathname);
+  const matchEdit = matchPath(`${basePath}/:id`, location.pathname);
 
   const { data, isPending, filterValues } = useListContext();
   const hasFilters = filterValues && Object.keys(filterValues).length > 0;
@@ -91,7 +93,8 @@ const DealLayout = () => {
   return (
     <div className="w-full">
       <DealListContent />
-      <DealArchivedList />
+      {/* Archived deals belong to everyone: only on the full board */}
+      {basePath === DEALS_PATH ? <DealArchivedList /> : null}
       <DealCreate open={!!matchCreate} />
       <DealEdit open={!!matchEdit && !matchCreate} id={matchEdit?.params.id} />
       <DealShow open={!!matchShow} id={matchShow?.params.id} />

@@ -738,6 +738,7 @@ export const spanishCrmMessages = {
     },
     language: "Idioma",
     navigation: {
+      assigned_to_me: "Asignados a mí",
       label: "Navegación del CRM",
       deals_short: "Ventas",
       settings_short: "Ajustes",
